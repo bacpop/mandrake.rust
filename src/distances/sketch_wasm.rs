@@ -19,7 +19,7 @@ pub(crate) enum SketchDistanceKind {
 
 /// Inspect a current-format `.skm` file without loading `.skd` bins.
 pub(crate) fn sketch_kmer_lengths(metadata: &[u8]) -> Result<Vec<usize>> {
-    let sketches = MultiSketch::load_metadata_bytes(metadata)?;
+    let sketches = MultiSketch::load_metadata_from_reader(metadata, "the uploaded .skm")?;
     reject_legacy(&sketches)?;
     Ok(sketches.kmer_lengths().to_vec())
 }
@@ -67,8 +67,8 @@ pub(crate) fn sketch_distances_from_bytes(
         }
     };
 
-    let sparse =
-        distances::self_dists_knn_generic::<16>(&sketches, n, k, dist_type, true, None, 0.0);
+    // Legacy databases were rejected above, so this uses the current 16-bit bins.
+    let sparse = distances::self_dists_knn(&sketches, n, k, dist_type, true, None, 0.0);
     let names = (0..n)
         .map(|index| sketches.sketch_name(index).to_string())
         .collect::<Vec<_>>();
