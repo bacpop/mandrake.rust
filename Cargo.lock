@@ -683,8 +683,8 @@ dependencies = [
  "rayon",
  "roaring",
  "simple_logger",
- "sketchlib 0.3.0",
  "sketchlib 0.4.1",
+ "sketchlib 0.4.2",
  "wasm-bindgen",
  "wasm-bindgen-file-reader",
  "web-sys",
@@ -1163,9 +1163,12 @@ dependencies = [
 
 [[package]]
 name = "sketchlib"
-version = "0.3.0"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "18ec11b1d880080b544b673f2910ec7fc71f638128f598084dc8faf6874180fb"
 dependencies = [
  "ahash",
+ "aligned-vec",
  "anyhow",
  "arrayref",
  "ciborium",
@@ -1198,9 +1201,7 @@ dependencies = [
 
 [[package]]
 name = "sketchlib"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18ec11b1d880080b544b673f2910ec7fc71f638128f598084dc8faf6874180fb"
+version = "0.4.2"
 dependencies = [
  "ahash",
  "aligned-vec",
@@ -1210,7 +1211,6 @@ dependencies = [
  "clap",
  "console_error_panic_hook",
  "flate2",
- "getrandom 0.2.17",
  "hashbrown 0.14.5",
  "indicatif",
  "js-sys",
@@ -1228,7 +1228,6 @@ dependencies = [
  "serde",
  "simple_logger",
  "snap",
- "speedytree",
  "wasm-bindgen",
  "wasm-bindgen-file-reader",
  "web-sys",
